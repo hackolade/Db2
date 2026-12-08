@@ -96,6 +96,12 @@ const getKeys = ({ jsonSchema, keys = [] }) => {
 };
 
 /**
+ * @param {{ jsonSchema: object, keys?: object[] }}
+ * @returns {{ name: string, isActivated: boolean }[]}
+ */
+const getExistingKeys = ({ jsonSchema, keys }) => getKeys({ jsonSchema, keys }).filter(key => key.name);
+
+/**
  * @param {{ jsonSchema: object }}
  * @returns {object}
  */
@@ -217,4 +223,5 @@ module.exports = {
 	foreignActiveKeysToString,
 	customPropertiesForForeignKey,
 	KEY_TYPE,
+	getExistingKeys,
 };
