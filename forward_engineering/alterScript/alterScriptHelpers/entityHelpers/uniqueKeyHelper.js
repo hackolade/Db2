@@ -119,12 +119,12 @@ const getConstraintNameForCompositeUniqueKey = (uniqueKey, entityName) => {
 
 const getCreateCompositeUniqueKeyDDLProviderConfig = (uniqueKey, entityName, entity) => {
 	const constraintName = getConstraintNameForCompositeUniqueKey(uniqueKey, entityName);
-	const pkColumns = getExistingKeys({ jsonSchema: entity.role, keys: uniqueKey.compositeUniqueKey });
+	const uniqueColumns = getExistingKeys({ jsonSchema: entity.role, keys: uniqueKey.compositeUniqueKey });
 
 	return {
 		keyType: KEY_TYPE.uniqueKey,
 		name: constraintName,
-		columns: pkColumns,
+		columns: uniqueColumns,
 	};
 };
 

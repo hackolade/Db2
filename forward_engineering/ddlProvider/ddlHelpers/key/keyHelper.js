@@ -96,6 +96,7 @@ const getKeys = ({ jsonSchema, keys = [] }) => {
 };
 
 /**
+ * Like getKeys, but leaves out keys whose column no longer exists in the table.
  * @param {{ jsonSchema: object, keys?: object[] }}
  * @returns {{ name: string, isActivated: boolean }[]}
  */
