@@ -118,10 +118,6 @@ const getColumnsList = (columns, isAllColumnsDeactivated, isParentActivated, map
  */
 const toArray = ({ value }) => (Array.isArray(value) ? value : [value]);
 
-const getAlterEntityName = entityData => {
-	return entityData?.compMod?.collectionName?.new;
-};
-
 const getEntityName = entityData => {
 	return entityData?.code || entityData?.collectionName || entityData?.name || '';
 };
@@ -130,15 +126,8 @@ const getSchemaNameFromCollection = ({ collection }) => {
 	return collection.compMod?.keyspaceName;
 };
 
-const getFullCollectionName = ({ collectionSchema, preferAlterName = true }) => {
-	let name = '';
-
-	if (preferAlterName) {
-		name = getAlterEntityName(collectionSchema);
-	}
-
-	name = name || getEntityName(collectionSchema);
-
+const getFullCollectionName = ({ collectionSchema }) => {
+	const name = getEntityName(collectionSchema);
 	const schemaName = getSchemaNameFromCollection({ collection: collectionSchema });
 	return getNamePrefixedWithSchemaName({ name, schemaName });
 };
