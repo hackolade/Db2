@@ -96,6 +96,13 @@ const getKeys = ({ jsonSchema, keys = [] }) => {
 };
 
 /**
+ * Like getKeys, but leaves out keys whose column no longer exists in the table.
+ * @param {{ jsonSchema: object, keys?: object[] }}
+ * @returns {{ name: string, isActivated: boolean }[]}
+ */
+const getExistingKeys = ({ jsonSchema, keys }) => getKeys({ jsonSchema, keys }).filter(key => key.name);
+
+/**
  * @param {{ jsonSchema: object }}
  * @returns {object}
  */
@@ -217,4 +224,5 @@ module.exports = {
 	foreignActiveKeysToString,
 	customPropertiesForForeignKey,
 	KEY_TYPE,
+	getExistingKeys,
 };

@@ -10,7 +10,7 @@ const {
 	isObjectInDeltaModelActivated,
 } = require('../../../utils/general');
 const { alterPkConstraint, dropPK } = require('../../../ddlProvider/ddlHelpers/key/constraintsHelper');
-const { KEY_TYPE } = require('../../../ddlProvider/ddlHelpers/key/keyHelper');
+const { KEY_TYPE, getExistingKeys } = require('../../../ddlProvider/ddlHelpers/key/keyHelper');
 const { CONSTRAINT_POSTFIX } = require('../../../../constants/constants');
 
 const amountOfColumnsInRegularPk = 1;
@@ -123,14 +123,7 @@ const getConstraintNameForCompositePk = (primaryKey, entityName) => {
 
 const getCreateCompositePKDDLProviderConfig = (primaryKey, entityName, entity) => {
 	const constraintName = getConstraintNameForCompositePk(primaryKey, entityName);
-	const pkColumns = _.toPairs(entity.role.properties)
-		.filter(([name, jsonSchema]) =>
-			Boolean(primaryKey.compositePrimaryKey?.find(keyDto => keyDto.keyId === jsonSchema.GUID)),
-		)
-		.map(([name, jsonSchema]) => ({
-			name,
-			isActivated: jsonSchema.isActivated,
-		}));
+	const pkColumns = getExistingKeys({ jsonSchema: entity.role, keys: primaryKey.compositePrimaryKey });
 
 	return {
 		keyType: KEY_TYPE.primaryKey,
