@@ -131,14 +131,8 @@ const getSchemaNameFromCollection = ({ collection }) => {
 };
 
 const getFullCollectionName = ({ collectionSchema, preferAlterName = true }) => {
-	let name = '';
-
-	if (preferAlterName) {
-		name = getAlterEntityName(collectionSchema);
-	}
-
-	name = name || getEntityName(collectionSchema);
-
+	const alterName = preferAlterName ? getAlterEntityName(collectionSchema) : '';
+	const name = collectionSchema?.code || alterName || getEntityName(collectionSchema);
 	const schemaName = getSchemaNameFromCollection({ collection: collectionSchema });
 	return getNamePrefixedWithSchemaName({ name, schemaName });
 };
