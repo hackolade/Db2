@@ -33,9 +33,17 @@
  * 		},
  * }
  */
- {
+{
 	"modify": {
 		"field": [
+			[
+				"removeProperties",
+				{
+					"key": "mode",
+					"value": ["integer", "smallint", "bigint"]
+				},
+				["precision"]
+			],
 			{
 				"from": {
 					"mode": "varchar",
@@ -45,7 +53,7 @@
 					"hasMaxLength": true
 				}
 			},
-            {
+			{
 				"from": {
 					"mode": "nvarchar",
 					"length": 32704
@@ -54,7 +62,7 @@
 					"hasMaxLength": true
 				}
 			},
-            {
+			{
 				"from": {
 					"mode": "varbinary",
 					"length": 32704
@@ -80,7 +88,7 @@
 				"to": {
 					"hasMaxLength": true
 				}
-			},
+			}
 		]
 	}
 }
